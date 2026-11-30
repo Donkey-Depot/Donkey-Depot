@@ -210,6 +210,19 @@ section {
     display: flex;
     align-items: center;
 
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(184, 233, 134, 0.15),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #103b22,
+            #1d6838 70%,
+            #245f36
+        );
+
     background-size: cover;
     background-position: center;
 
