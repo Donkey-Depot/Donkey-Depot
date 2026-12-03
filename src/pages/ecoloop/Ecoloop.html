@@ -624,7 +624,18 @@ document.addEventListener("click", function (event) {
     }
 
 });
+// Reset mobile navigation when switching to desktop width.
+window.addEventListener("resize", function () {
+    if (window.innerWidth > 1000) {
+        navigation.classList.remove("nav-open");
 
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        menuToggle.innerHTML =
+            '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
+});
 </script>
 
 </body>
