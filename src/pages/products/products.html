@@ -678,14 +678,32 @@
         const partnerForm = document.getElementById("partnerForm");
         const formStatus = document.getElementById("formStatus");
 
-        if (partnerForm && formStatus) {
-            partnerForm.addEventListener("submit", event => {
-                event.preventDefault();
+       if (partnerForm && formStatus) {
+    partnerForm.addEventListener("submit", event => {
+        event.preventDefault();
 
-                formStatus.textContent =
-                    "Your form is not connected to a submission service yet. Please email donkeydepot971@gmail.com to contact our team.";
-            });
-        }
+        const formData = new FormData(partnerForm);
+
+        const name = String(formData.get("name") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const message = String(formData.get("message") || "").trim();
+
+        const subject = `Donkey Depot early partnership inquiry from ${name}`;
+
+        const body =
+            `Name: ${name}\n` +                      
+            `Email: ${email}\n\n` +
+            `Message:\n${message}`;
+
+        const emailLink =
+            `mailto:donkeydepot971@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        formStatus.textContent =
+            "Your email app should open with your message ready. Please review it and press Send.";
+
+        window.location.href = emailLink;
+    });
+}
     })();
 </script>
 

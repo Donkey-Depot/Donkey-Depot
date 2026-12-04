@@ -603,7 +603,39 @@
         }
 
     });
+    // Close the mobile menu when clicking outside it.
+document.addEventListener("click", function (event) {
 
+    const clickedOutside =
+        !navigation.contains(event.target) &&
+        !menuToggle.contains(event.target);
+
+    if (
+        navigation.classList.contains("nav-open") &&
+        clickedOutside
+    ) {
+        navigation.classList.remove("nav-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        menuToggle.innerHTML =
+            '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
+
+});
+// Reset mobile navigation when switching to desktop width.
+window.addEventListener("resize", function () {
+    if (window.innerWidth > 1000) {
+        navigation.classList.remove("nav-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        menuToggle.innerHTML =
+            '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
+});
 </script>
 
 </body>
